@@ -346,7 +346,7 @@ const tube=new THREE.TubeGeometry(curve,1800,.2,8,true),glow=new THREE.TubeGeome
 const TU={head:{value:0},lap:{value:0},col:{value:new THREE.Color(0xF50537)},k:{value:1}};
 const trailMat=(a,core)=>new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,uniforms:{...TU,a:{value:a},core:{value:core}},
  vertexShader:`varying float vU;void main(){vU=uv.x;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
- fragmentShader:`uniform float head,lap,a,core;uniform vec3 col;varying float vU;void main(){if(lap<.5&&vU>head)discard;float d=fract(head-vU);float b=.18+.82*exp(-d*7.);vec3 c=mix(col,vec3(1.),core*exp(-d*30.));gl_FragColor=vec4(c*b*a,b*a);}`});
+ fragmentShader:`uniform float head,lap,a,core;uniform vec3 col;varying float vU;void main(){if(lap<.5&&vU>head)discard;float d=fract(head-vU);float b=.42+.58*exp(-d*7.);vec3 c=mix(col,vec3(1.),core*exp(-d*30.));gl_FragColor=vec4(c*b*a,b*a);}`});
 const t1=new THREE.Mesh(tube,trailMat(1.3,.9)),t2=new THREE.Mesh(glow,trailMat(.22,0));t1.position.y=t2.position.y=.35;scene.add(t1,t2);
 t1.material.uniforms=Object.assign(t1.material.uniforms,TU);t2.material.uniforms=Object.assign(t2.material.uniforms,TU);
 const fc=document.createElement("canvas");fc.width=fc.height=128;{const x=fc.getContext("2d"),g=x.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,"rgba(255,255,255,1)");g.addColorStop(.2,"rgba(255,255,255,.55)");g.addColorStop(1,"rgba(255,255,255,0)");x.fillStyle=g;x.fillRect(0,0,128,128)}
