@@ -215,11 +215,11 @@ tree.count=placed;scene.add(tree);
 scene.add(new THREE.HemisphereLight(0xf2f4f6,0x6d7a70,1.6));const sun=new THREE.DirectionalLight(0xffffff,.8);sun.position.set(-5,10,4);scene.add(sun);
 // light trails (three cars, different pace)
 const trails=[];const TL=60;
-[[0xB8743A,.050,0],[0xffffff,.046,.33],[0x8fa3b5,.043,.66]].forEach(([col,sp,off])=>{
+[[0xB8743A,.050,0],[0x121417,.046,.33],[0x2f6fa8,.043,.66]].forEach(([col,sp,off])=>{
  const geo=new THREE.BufferGeometry();const arr=new Float32Array(TL*3),al=new Float32Array(TL);for(let i=0;i<TL;i++)al[i]=1-i/TL;
  geo.setAttribute("position",new THREE.BufferAttribute(arr,3));geo.setAttribute("a",new THREE.BufferAttribute(al,1));
  const m=new THREE.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{c:{value:new THREE.Color(col)},px:{value:r.getPixelRatio()}},
-  vertexShader:`attribute float a;varying float vA;uniform float px;void main(){vA=a;vec4 mv=modelViewMatrix*vec4(position,1.);gl_Position=projectionMatrix*mv;gl_PointSize=px*(10.+a*16.)*(10./-mv.z);}`,
+  vertexShader:`attribute float a;varying float vA;uniform float px;void main(){vA=a;vec4 mv=modelViewMatrix*vec4(position,1.);gl_Position=projectionMatrix*mv;gl_PointSize=px*(22.+a*34.)*(10./-mv.z);}`,
   fragmentShader:`uniform vec3 c;varying float vA;void main(){float d=length(gl_PointCoord-.5);float k=smoothstep(.5,0.,d);gl_FragColor=vec4(c,k*vA);}`});
  scene.add(new THREE.Points(geo,m));trails.push({geo,arr,sp,t:off});});
 // corner names
