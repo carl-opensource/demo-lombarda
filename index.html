@@ -294,8 +294,13 @@ const cv=document.getElementById("gl"),hero=document.getElementById("hero"),clab
 let R;try{R=new THREE.WebGLRenderer({canvas:cv,antialias:true,powerPreference:"high-performance"})}catch(e){}
 if(R){
 const mob=()=>innerWidth<820;
-R.setPixelRatio(Math.min(devicePixelRatio,mob()?1.5:1.6));R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.1;
-const scene=new THREE.Scene();scene.background=new THREE.Color(0x05070a);scene.fog=new THREE.FogExp2(0x070a10,.0042);
+R.setPixelRatio(Math.min(devicePixelRatio,mob()?1.5:1.6));R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.45;
+const scene=new THREE.Scene();scene.fog=new THREE.FogExp2(0x101827,.0026);
+scene.add(new THREE.Mesh(new THREE.SphereGeometry(1500,32,16),new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,fog:false,
+ vertexShader:`varying vec3 vW;void main(){vW=(modelMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*viewMatrix*vec4(vW,1.);gl_Position.z=gl_Position.w;}`,
+ fragmentShader:`varying vec3 vW;void main(){vec3 d=normalize(vW-cameraPosition);float h=max(d.y,0.);vec3 c=mix(vec3(.16,.2,.3),vec3(.02,.03,.06),pow(h,.45));float g=pow(max(dot(normalize(d.xz),normalize(vec2(.3,1.))),0.),6.)*pow(1.-h,10.);c+=vec3(.55,.32,.18)*g;gl_FragColor=vec4(c,1.);
+#include <colorspace_fragment>
+}`})));
 const cam=new THREE.PerspectiveCamera(34,1,1,3000);
 let sd=33;const rnd=()=>(sd=sd*16807%2147483647)/2147483647;
 /* Monza circuit centreline (relative units) */
@@ -334,10 +339,10 @@ trees.count=ti;scene.add(trees);
 const gsM=new THREE.MeshStandardMaterial({color:0x2a2f37,roughness:.7});
 for(let k=0;k<6;k++){const i=Math.floor(N*(.01+k*.022)),p=pts[i],r=rgt[i];const g=new THREE.Mesh(new THREE.BoxGeometry(1.2,2.4,9),gsM);g.position.set(p.x+r.x*(TW+4),1.2,p.z+r.z*(TW+4));g.lookAt(p.x+r.x*(TW+10),1.2,p.z+r.z*(TW+10));scene.add(g)}
 /* lights */
-scene.add(new THREE.HemisphereLight(0x3a4d75,0x050608,.7));
+scene.add(new THREE.HemisphereLight(0x5a74b0,0x0a0c10,1.15));
 const moon=new THREE.DirectionalLight(0x9db3e8,.55);moon.position.set(-80,120,40);scene.add(moon);
 /* the light trail */
-const tube=new THREE.TubeGeometry(curve,1800,.07,8,true),glow=new THREE.TubeGeometry(curve,1800,.55,8,true);
+const tube=new THREE.TubeGeometry(curve,1800,.2,8,true),glow=new THREE.TubeGeometry(curve,1800,1.5,10,true);
 const TU={head:{value:0},lap:{value:0},col:{value:new THREE.Color(0xF50537)},k:{value:1}};
 const trailMat=(a,core)=>new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,uniforms:{...TU,a:{value:a},core:{value:core}},
  vertexShader:`varying float vU;void main(){vU=uv.x;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
@@ -345,8 +350,8 @@ const trailMat=(a,core)=>new THREE.ShaderMaterial({transparent:true,depthWrite:f
 const t1=new THREE.Mesh(tube,trailMat(1.3,.9)),t2=new THREE.Mesh(glow,trailMat(.22,0));t1.position.y=t2.position.y=.35;scene.add(t1,t2);
 t1.material.uniforms=Object.assign(t1.material.uniforms,TU);t2.material.uniforms=Object.assign(t2.material.uniforms,TU);
 const fc=document.createElement("canvas");fc.width=fc.height=128;{const x=fc.getContext("2d"),g=x.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,"rgba(255,255,255,1)");g.addColorStop(.2,"rgba(255,255,255,.55)");g.addColorStop(1,"rgba(255,255,255,0)");x.fillStyle=g;x.fillRect(0,0,128,128)}
-const flare=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(fc),color:0xff3355,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));flare.scale.setScalar(7);scene.add(flare);
-const pl=new THREE.PointLight(0xff2244,60,26,1.6);scene.add(pl);
+const flare=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(fc),color:0xff3355,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));flare.scale.setScalar(12);scene.add(flare);
+const pl=new THREE.PointLight(0xff2244,180,40,1.4);scene.add(pl);
 /* corner labels */
 const NAMES=[["RETTIFILO",.27],["CURVA GRANDE",.36],["ROGGIA",.44],["LESMO",.52],["ASCARI",.7],["PARABOLICA",.86]];
 const NL=NAMES.map(([n,u])=>{const el=document.createElement("div");el.className="cl";el.textContent=n;clabs.appendChild(el);return{el,u,p:curve.getPointAt(u)}});
@@ -363,9 +368,9 @@ function frame(fd){const now=performance.now(),dt=fd??Math.min(.05,(now-last)/10
  TU.head.value=U;TU.lap.value=lap;
  const hp=curve.getPointAt(U);flare.position.set(hp.x,.6,hp.z);pl.position.set(hp.x,2.2,hp.z);
  window.__hud&&window.__hud(U,lap+1);
- const a=t*.035+.8,rad=mob()?250:205,hgt=mob()?190:150;
+ const a=t*.035+.8,rad=mob()?205:150,hgt=mob()?160:100;
  cam.position.set(Math.sin(a)*rad+mx*12,hgt-my*10,Math.cos(a)*rad);
- look.copy(cen).lerp(tmp.set(hp.x,0,hp.z),.28);cam.lookAt(look);
+ look.copy(cen).lerp(tmp.set(hp.x,0,hp.z),.45);cam.lookAt(look);
  NL.forEach(n=>{let d=U-n.u;if(d<0)d+=1;const on=d<.09&&(lap>0||U>n.u);tmp.copy(n.p).setY(3).project(cam);const x=(tmp.x*.5+.5)*W,y=(-tmp.y*.5+.5)*H;n.el.style.transform=`translate(${x}px,${y}px) translate(-50%,-140%)`;n.el.style.opacity=on&&tmp.z<1?1:0});
  R.render(scene,cam)}
 function loop(){if(vis)frame();requestAnimationFrame(loop)}
