@@ -2,241 +2,374 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
-<title>Lombarda Motori · Monza e Milano (demo)</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="only light">
+<meta name="robots" content="noindex,nofollow">
+<title>Lombarda Motori · Audi, Volkswagen, SEAT e CUPRA a Monza (demo)</title>
 <meta name="description" content="Demo di restyling non ufficiale per Lombarda Motori S.p.A., realizzata da CarlHost.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Saira:wdth,wght@75..125,400..900&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Saira:wdth,wght@50..125,300..900&display=swap" rel="stylesheet">
 <style>
-:root{--mist:#E4E7EA;--mist2:#D5DADE;--park:#1F2D26;--asph:#2A2D32;--ink:#121417;--copper:#B8743A;--muted:#5C646B;--line:rgba(18,20,23,.13)}
+:root{--night:#07090C;--asph:#14171B;--paper:#F2F3F5;--white:#fff;--muted:#5F6670;--line:rgba(7,9,12,.12);--c:#F50537;--r:12px}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:"IBM Plex Sans",system-ui,sans-serif;background:var(--mist);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
-:focus-visible{outline:2px solid var(--copper);outline-offset:3px;border-radius:3px}
-.s{font-family:Saira,sans-serif;font-variation-settings:"wdth" 112;font-weight:800;letter-spacing:-.025em;line-height:.92}
-.demo{background:var(--ink);color:#b6bdc3;font-size:12.5px;text-align:center;padding:7px 14px}.demo b{color:#fff}.demo a{color:#e2a46e}
-.top{position:sticky;top:0;z-index:40;background:rgba(228,231,234,.85);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-.top .in{max-width:1340px;margin:0 auto;padding:12px clamp(16px,4vw,44px);display:flex;justify-content:space-between;align-items:center;gap:14px}
-.logo{text-decoration:none;font-family:Saira;font-variation-settings:"wdth" 125;font-weight:850;font-size:21px;letter-spacing:.01em}
-.logo span{color:var(--copper)}
-.nav{display:flex;gap:2px;align-items:center}
-.nav a{text-decoration:none;font-size:14.5px;padding:9px 12px;border-radius:8px}
-.nav a:hover{background:var(--mist2)}
-.nav .wa{background:var(--ink);color:#fff;font-weight:600}
-@media(max-width:860px){.nav a:not(.wa){display:none}}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:clip}
+body{font-family:Saira,system-ui,sans-serif;font-variation-settings:"wdth" 100;background:var(--paper);color:var(--night);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid #9aa6b5;outline-offset:3px;border-radius:4px}
+.wrap{width:min(1240px,100% - 48px);margin-inline:auto}
+.demo{position:relative;z-index:60;background:#000;color:#a4abb4;font-size:12.5px;text-align:center;padding:7px 16px}
+.demo a{color:#fff;text-decoration:underline}
+h1,h2,h3{font-weight:700;letter-spacing:-.02em;line-height:.95;font-variation-settings:"wdth" 112}
+h2{font-size:clamp(36px,4.6vw,62px);text-transform:none}
+.lead{font-size:clamp(17px,1.35vw,19px);color:var(--muted);max-width:58ch;font-variation-settings:"wdth" 100}
+.nav{position:fixed;left:0;right:0;top:31px;z-index:50;transition:background .35s,top .2s}
+.nav.solid{background:rgba(7,9,12,.84);backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px) saturate(1.3)}
+.nav-in{height:72px;display:flex;align-items:center;gap:28px;width:min(1320px,100% - 48px);margin-inline:auto;color:#fff}
+.logo{font-weight:800;font-size:21px;letter-spacing:.08em;font-variation-settings:"wdth" 125}
+.logo small{display:block;font-size:11px;font-weight:500;letter-spacing:.04em;opacity:.6;font-variation-settings:"wdth" 100}
+.nav ul{display:flex;gap:4px;list-style:none;margin-left:auto}
+.nav ul a{padding:9px 14px;border-radius:4px;font-size:15px;font-weight:600;opacity:.85;transition:background .2s}
+.nav ul a:hover{background:rgba(255,255,255,.1)}
+.cta{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:4px;background:#fff;color:var(--night);font-weight:700;font-size:15px;transition:transform .25s,background .25s;font-variation-settings:"wdth" 110}
+.cta:hover{transform:translateY(-2px);background:#dfe3e8}
+.cta svg{width:18px;height:18px}
+.cta.dk{background:var(--night);color:#fff}
+.ghost{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:4px;border:1px solid rgba(255,255,255,.3);color:#fff;font-weight:650;font-size:15px;transition:background .25s}
+.ghost:hover{background:rgba(255,255,255,.1)}
+.burger{display:none;margin-left:auto;width:44px;height:44px;border-radius:8px;background:rgba(255,255,255,.12)}
+.burger span{display:block;width:18px;height:2px;background:#fff;margin:4px auto}
 
-.hero{position:relative;height:calc(100vh - 92px);min-height:600px;overflow:hidden}
-#gl{position:absolute;inset:0;width:100%;height:100%}
-.tags{position:absolute;inset:0;pointer-events:none}
-.hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(228,231,234,.96) 0%,rgba(228,231,234,.82) 32%,rgba(228,231,234,0) 58%)}
-.hc,.lap{z-index:2}
-.tg{position:absolute;transform:translate(-50%,-50%);font-family:Saira;font-variation-settings:"wdth" 100;font-weight:700;font-size:12px;letter-spacing:.02em;color:var(--park);background:rgba(228,231,234,.8);padding:3px 8px;border-radius:5px;white-space:nowrap;transition:opacity .4s}
-.hc{position:absolute;left:clamp(16px,4vw,44px);top:clamp(30px,7vh,80px);max-width:620px}
-.hc h1{font-size:clamp(48px,6.6vw,108px)}
-.hc p{margin-top:18px;font-size:clamp(16px,1.3vw,19px);color:#384047;max-width:470px}
-.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
-.btn{display:inline-flex;align-items:center;gap:9px;padding:13px 20px;border-radius:10px;text-decoration:none;font-weight:600;font-size:15px;border:1.5px solid transparent}
-.btn.k{background:var(--ink);color:#fff}.btn.k:hover{background:#2b3036}
-.btn.l{border-color:var(--ink)}.btn.l:hover{background:var(--ink);color:#fff}
-.btn svg{width:18px;height:18px}
-.lap{position:absolute;right:clamp(16px,4vw,44px);bottom:clamp(20px,5vh,46px);background:rgba(18,20,23,.88);color:#fff;border-radius:14px;padding:14px 18px;min-width:220px}
-.lap small{display:block;font-size:12px;color:#aab2b9}
-.lap b{font-family:Saira;font-variation-settings:"wdth" 100;font-weight:700;font-size:30px;font-variant-numeric:tabular-nums;letter-spacing:.01em}
-@media(max-width:760px){.hc{right:16px}.lap{display:none}}
+.hero{position:relative;height:100vh;min-height:680px;overflow:hidden;color:#fff;background:var(--night)}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(7,9,12,.75),rgba(7,9,12,.2) 45%,rgba(7,9,12,0) 65%)}
+.clabs{position:absolute;inset:0;pointer-events:none;z-index:2;overflow:hidden}
+.cl{position:absolute;left:0;top:0;font-size:13px;font-weight:700;letter-spacing:.06em;font-variation-settings:"wdth" 120;padding:5px 10px;border-left:2px solid var(--c);background:rgba(7,9,12,.6);white-space:nowrap;opacity:0;transition:opacity .5s}
+.hero-in{position:relative;z-index:3;height:100%;width:min(1320px,100% - 48px);margin-inline:auto;display:flex;flex-direction:column;justify-content:center;padding-top:50px;pointer-events:none}
+.hero-in>*{pointer-events:auto}
+.hero h1{font-size:clamp(50px,min(6.6vw,11.5vh),108px);max-width:9ch;font-weight:750;font-variation-settings:"wdth" 118;letter-spacing:-.025em}
+.hero p.sub{margin-top:20px;font-size:clamp(17px,1.3vw,19px);color:rgba(255,255,255,.78);max-width:42ch}
+.hero .acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.hud{position:absolute;z-index:4;right:max(24px,calc((100% - 1320px)/2));bottom:36px;width:340px;padding:16px 18px;border-radius:6px;background:rgba(7,9,12,.62);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.12)}
+.hud .r1{display:flex;justify-content:space-between;align-items:baseline;font-size:12.5px;color:rgba(255,255,255,.6);font-weight:600;letter-spacing:.06em}
+.hud .tm{font-size:46px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.01em;font-variation-settings:"wdth" 110;line-height:1.1;margin-top:4px}
+.hud .sec3{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:10px}
+.hud .sec3 i{height:4px;border-radius:2px;background:rgba(255,255,255,.14);overflow:hidden;position:relative}
+.hud .sec3 i b{position:absolute;inset:0;width:0;background:var(--c)}
+.hud .brs{display:flex;gap:4px;margin-top:14px}
+.hud .brs button{flex:1;padding:8px 4px;border-radius:4px;font-size:13px;font-weight:700;letter-spacing:.02em;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);transition:background .2s,border-color .2s}
+.hud .brs button[aria-pressed=true]{background:#fff;color:var(--night)}
 
-.sec{max-width:1340px;margin:0 auto;padding:clamp(80px,10vw,140px) clamp(16px,4vw,44px)}
-.sec h2{font-size:clamp(42px,5.6vw,90px)}
-.sub{margin-top:16px;max-width:620px;font-size:clamp(16px,1.3vw,18.5px);color:#384047}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);border-top:2px solid var(--ink);margin-top:44px}
-.grid div{padding:20px 18px 22px 0;border-bottom:1px solid var(--line)}
-.grid b{font-family:Saira;font-variation-settings:"wdth" 120;font-weight:850;font-size:clamp(44px,4.6vw,72px);line-height:.95;display:block}
-.grid span{font-size:14.5px;color:var(--muted)}
-@media(max-width:800px){.grid{grid-template-columns:1fr 1fr}}
-.flt{display:flex;flex-wrap:wrap;gap:6px;margin-top:34px}
-.flt button{border:1.5px solid var(--ink);background:none;border-radius:8px;padding:8px 14px;font-size:14px;font-weight:600}
-.flt button.on{background:var(--ink);color:#fff}
-.tbl{margin-top:18px;border-top:1px solid var(--ink)}
-.row{display:grid;grid-template-columns:1.2fr 1.6fr .9fr auto;gap:16px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line);font-size:15px}
-.row.hide{display:none}
-.row b{font-family:Saira;font-variation-settings:"wdth" 108;font-weight:750;font-size:19px}
-.row .c{color:var(--muted)}
-.row a{text-decoration:none;font-weight:600}
-.row .go{font-size:13.5px;border:1px solid var(--line);border-radius:8px;padding:7px 11px;background:#fff}
-@media(max-width:760px){.row{grid-template-columns:1fr auto}.row .c{grid-column:1/-1;order:3}.row .t{display:none}}
-.gal{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:40px;padding-bottom:8px}
-.gal figure{flex:0 0 min(460px,82vw);scroll-snap-align:start}
-.gal img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;display:block}
-.gal figcaption{font-size:14px;color:var(--muted);margin-top:8px}
-.fleet{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,70px);align-items:center;margin-top:10px}
-.fleet ul{list-style:none;border-top:1px solid var(--ink)}
-.fleet li{padding:14px 0;border-bottom:1px solid var(--line);font-size:16px;display:flex;justify-content:space-between;gap:12px}
-.fleet li span{color:var(--muted);font-size:14.5px}
-@media(max-width:860px){.fleet{grid-template-columns:1fr}}
-.wa{background:var(--park);color:#fff}
-.wa .sec{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,80px);align-items:center}
-.wa .sub{color:#c3cfc8}
-.box{background:#17231d;border-radius:18px;padding:clamp(20px,3vw,28px)}
-.box .l{font-size:13px;color:#9db1a6;margin-bottom:8px}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
-.chips button{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);border-radius:8px;padding:9px 13px;font-size:14.5px}
-.chips button.on{background:#fff;color:var(--ink);font-weight:600}
-.bub{background:#DCF8C6;color:#111b21;border-radius:14px 14px 4px 14px;padding:14px 16px;font-size:15px;margin-bottom:18px}
-.wa .btn.k{background:var(--copper)}.wa .btn.k:hover{background:#c9844a}
-@media(max-width:860px){.wa .sec{grid-template-columns:1fr}}
-footer{background:var(--ink);color:#8d959c;font-size:13.5px}
-footer .in{max-width:1340px;margin:0 auto;padding:40px clamp(16px,4vw,44px);display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between}
-footer b{color:#fff}
-.rv{opacity:0;transform:translateY(22px);transition:opacity .9s,transform 1s cubic-bezier(.16,1,.3,1)}.rv.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}.rv{opacity:1;transform:none}}
+/* dropdown */
+.dd{position:relative}
+.ddb{width:100%;display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:12px 44px 12px 16px;border-radius:6px;background:#fff;border:1px solid var(--line);text-align:left;position:relative;transition:border-color .2s,box-shadow .2s;color:var(--night)}
+.ddb:hover{border-color:rgba(7,9,12,.32)}
+.ddb[aria-expanded=true]{border-color:var(--night);box-shadow:0 0 0 4px rgba(7,9,12,.07)}
+.ddb small{font-size:12px;color:var(--muted);font-weight:600}
+.ddb b{font-size:15.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.ddb svg{position:absolute;right:16px;top:50%;width:14px;height:14px;margin-top:-7px;transition:transform .3s}
+.ddb[aria-expanded=true] svg{transform:rotate(180deg)}
+.ddl{position:absolute;z-index:40;top:calc(100% + 6px);left:0;right:0;max-height:320px;overflow:auto;list-style:none;background:#fff;color:var(--night);border-radius:8px;padding:6px;box-shadow:0 24px 60px -20px rgba(0,0,0,.45),0 0 0 1px var(--line);opacity:0;transform:translateY(-6px) scale(.98);transform-origin:top;pointer-events:none;transition:opacity .2s,transform .25s cubic-bezier(.2,.8,.1,1)}
+.dd.open .ddl{opacity:1;transform:none;pointer-events:auto}
+.ddl li{display:flex;align-items:center;gap:12px;padding:9px 12px;border-radius:5px;cursor:pointer;font-weight:600;font-size:15px}
+.ddl li:hover,.ddl li.act{background:var(--paper)}
+.ddl li em{font-style:normal;font-size:12px;color:var(--muted);margin-left:auto;white-space:nowrap}
+.ddl li svg{flex:none;width:16px;height:16px;opacity:0;margin-left:auto}
+.ddl li em+svg{margin-left:8px}
+.ddl li[aria-selected=true] svg{opacity:1}
+
+.sec{padding:110px 0}
+.head{display:flex;justify-content:space-between;align-items:end;gap:32px;margin-bottom:40px;flex-wrap:wrap}
+.head .lead{margin-top:14px}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .9s cubic-bezier(.2,.7,.1,1)}
+.rv.in{opacity:1;transform:none}
+
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border-radius:8px;overflow:hidden}
+.stat{background:#fff;padding:26px 24px}
+.stat b{display:block;font-size:clamp(44px,4.6vw,66px);font-weight:700;line-height:1;font-variation-settings:"wdth" 115}
+.stat span{font-size:15px;color:var(--muted)}
+
+/* sedi */
+.ftop{display:flex;gap:12px;align-items:center;margin-bottom:22px;flex-wrap:wrap}
+.ftop .dd{width:300px}
+.ftop span{color:var(--muted);font-weight:600}
+.sl{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.si{background:#fff;border-radius:8px;padding:18px 20px;box-shadow:0 1px 0 var(--line);display:flex;flex-direction:column;gap:6px;border-left:3px solid var(--bc,#000);transition:transform .25s}
+.si:hover{transform:translateY(-3px)}
+.si small{font-size:12.5px;font-weight:700;letter-spacing:.06em;color:var(--muted);font-variation-settings:"wdth" 115}
+.si h3{font-size:20px;font-variation-settings:"wdth" 105;letter-spacing:-.01em}
+.si p{font-size:14.5px;color:var(--muted)}
+.si .ln{display:flex;gap:8px;margin-top:6px}
+.si .ln a{font-size:13.5px;font-weight:700;padding:7px 12px;border-radius:4px;border:1px solid var(--line);transition:background .2s,color .2s}
+.si .ln a:hover{background:var(--night);color:#fff}
+.si.hid{display:none}
+
+/* showroom */
+.shw{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:150px;gap:12px}
+.sh{position:relative;border-radius:8px;overflow:hidden;background:#ccc}
+.sh img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.1,1)}
+.sh:hover img{transform:scale(1.04)}
+.sh figcaption{position:absolute;left:12px;bottom:10px;font-size:13px;font-weight:700;letter-spacing:.04em;color:#fff;padding:5px 10px;background:rgba(7,9,12,.6);border-radius:3px}
+.s1{grid-column:span 3;grid-row:span 3}.s2{grid-column:span 3;grid-row:span 2}.s3{grid-column:span 2;grid-row:span 2}.s4{grid-column:span 1;grid-row:span 2}.s5{grid-column:span 2;grid-row:span 2}.s6{grid-column:span 2;grid-row:span 2}.s7{grid-column:span 2;grid-row:span 2}
+
+/* flotte */
+.fl{background:var(--night);color:#fff}
+.fl .lead{color:rgba(255,255,255,.7)}
+.flg{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center}
+.flg ul{list-style:none;display:grid;gap:1px;background:rgba(255,255,255,.1);border-radius:8px;overflow:hidden}
+.flg li{background:var(--night);padding:18px 20px;display:flex;justify-content:space-between;gap:16px;font-size:16px}
+.flg li span{color:rgba(255,255,255,.6);font-size:14.5px;text-align:right}
+.flg figure{border-radius:8px;overflow:hidden}
+
+/* composer */
+.cgrid{display:grid;grid-template-columns:1fr 1.05fr;gap:56px;align-items:start}
+.form{background:#fff;border-radius:10px;padding:24px;display:flex;flex-direction:column;gap:14px;box-shadow:0 1px 0 var(--line)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.phone{background:var(--night);border-radius:10px;padding:18px}
+.phone .top{display:flex;align-items:center;gap:10px;font-size:13.5px;color:rgba(255,255,255,.7);margin-bottom:14px}
+.phone .top i{width:30px;height:30px;border-radius:50%;background:#fff;color:var(--night);display:grid;place-items:center;font-style:normal;font-weight:800;font-size:11px}
+.bubble{background:#005c4b;color:#e9fdf6;padding:12px 14px;border-radius:14px 14px 4px 14px;font-size:15px;line-height:1.45;margin-left:auto;max-width:88%}
+.route{font-size:13.5px;color:var(--muted)}
+.form .cta{justify-content:center}
+footer{background:#000;color:#9aa1aa;padding:56px 0 40px;font-size:14px}
+.fg{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:32px}
+footer b{color:#fff;display:block;margin-bottom:8px}
+
+@media (max-width:1080px){
+ .stats{grid-template-columns:repeat(2,1fr)}
+ .sl{grid-template-columns:repeat(2,1fr)}
+ .shw{grid-template-columns:repeat(2,1fr);grid-auto-rows:160px}.sh{grid-column:span 1!important;grid-row:span 1!important}.s1{grid-column:span 2!important;grid-row:span 2!important}
+ .flg{grid-template-columns:1fr}
+}
+@media (max-width:820px){
+ .nav ul,.nav .cta{display:none}.burger{display:block}
+ .nav-in{height:64px;width:calc(100% - 32px)}
+ .nav.open ul{display:flex;position:absolute;top:64px;left:12px;right:12px;flex-direction:column;background:rgba(7,9,12,.97);border-radius:10px;padding:10px}
+ .wrap{width:calc(100% - 32px)}
+ .hero{height:auto;min-height:100svh;display:flex;flex-direction:column}
+ .hero:after{display:none}
+ #gl{position:relative;order:2;height:min(110vw,470px)}
+ .clabs{display:none}
+ .hero-in{order:1;width:calc(100% - 32px);padding:110px 0 10px;height:auto}
+ .hero h1{font-size:48px}
+ .hud{order:3;position:relative;right:auto;bottom:auto;width:auto;margin:-40px 16px 24px}
+ .sec{padding:76px 0}
+ .sl{grid-template-columns:1fr}
+ .ftop .dd{width:100%}
+ .cgrid{grid-template-columns:1fr;gap:28px}
+ .g2{grid-template-columns:1fr}
+ .fg{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv{opacity:1;transform:none}}
 </style>
 </head>
 <body>
-<div class="demo"><b>Demo di restyling</b> non ufficiale per Lombarda Motori S.p.A., realizzata da <a href="https://carlhost.com" target="_blank" rel="noopener">CarlHost</a>. Sedi e foto dal sito attuale.</div>
-<header class="top"><div class="in">
-  <a class="logo" href="#top">LOMBARDA <span>MOTORI</span></a>
-  <nav class="nav" aria-label="Principale"><a href="#sedi">Sedi</a><a href="#flotte">Flotte</a><a href="#foto">Showroom</a><a class="wa" href="#whatsapp">WhatsApp</a></nav>
-</div></header>
+<div class="demo">Demo di restyling non ufficiale per Lombarda Motori S.p.A., realizzata da <a href="https://carlhost.com" target="_blank" rel="noopener">CarlHost</a>. Sedi e foto dal sito attuale.</div>
+<header class="nav" id="nav">
+ <div class="nav-in">
+  <a class="logo" href="#top">LOMBARDA MOTORI<small>Monza, Milano, Desio, Concorezzo</small></a>
+  <ul id="menu"><li><a href="#sedi">Sedi</a></li><li><a href="#showroom">Showroom</a></li><li><a href="#flotte">Flotte</a></li></ul>
+  <a class="cta" href="#scrivi"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Z"/></svg>Scrivici</a>
+  <button class="burger" id="burger" aria-label="Apri il menu" aria-expanded="false"><span></span><span></span></button>
+ </div>
+</header>
 
 <main id="top">
-<section class="hero" aria-label="Monza, il nostro circuito di casa">
-  <canvas id="gl" aria-hidden="true"></canvas>
-  <div class="tags" id="tags" aria-hidden="true"></div>
-  <div class="hc">
-    <h1 class="s rv">Di casa a Monza. In pista anche a Milano.</h1>
-    <p class="rv">Audi, Volkswagen, SEAT e CUPRA, con Audi Prima Scelta :plus e usato certificato: Lombarda Motori ha quattordici indirizzi tra Monza, Milano, Desio e Concorezzo.</p>
-    <div class="cta rv">
-      <a class="btn k" href="#whatsapp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.7-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg>Scrivici su WhatsApp</a>
-      <a class="btn l" href="#sedi">Trova la sede</a>
-    </div>
-  </div>
-  <div class="lap" aria-hidden="true"><small>Giro in corso, scia Audi</small><b id="lap">0:00.0</b></div>
+<section class="hero" id="hero">
+ <canvas id="gl" aria-hidden="true"></canvas>
+ <div class="clabs" id="clabs" aria-hidden="true"></div>
+ <div class="hero-in">
+  <h1>Di casa a Monza. In pista anche a Milano.</h1>
+  <p class="sub">Audi, Volkswagen, SEAT e CUPRA, con Audi Prima Scelta :plus e usato certificato: Lombarda Motori ha quattordici indirizzi tra Monza, Milano, Desio e Concorezzo.</p>
+  <div class="acts"><a class="cta" href="#sedi">Trova la sede</a><a class="ghost" href="#scrivi">Scrivici su WhatsApp</a></div>
+ </div>
+ <div class="hud" aria-label="Giro virtuale dell'Autodromo">
+  <div class="r1"><span>GIRO VIRTUALE, AUTODROMO DI MONZA</span><span id="lapn">GIRO 1</span></div>
+  <div class="tm" id="tm">0:00.0</div>
+  <div class="sec3"><i><b id="s1"></b></i><i><b id="s2"></b></i><i><b id="s3"></b></i></div>
+  <div class="brs" id="brs" role="group" aria-label="Colore della scia"><button aria-pressed="true" data-c="#F50537" data-b="Audi">Audi</button><button aria-pressed="false" data-c="#2F7BFF" data-b="Volkswagen">VW</button><button aria-pressed="false" data-c="#C98551" data-b="CUPRA">CUPRA</button><button aria-pressed="false" data-c="#FF6A2B" data-b="SEAT">SEAT</button></div>
+ </div>
 </section>
 
-<section class="sec" style="padding-top:clamp(60px,7vw,100px)">
-  <div class="grid rv">
-    <div><b>5</b><span>marchi: Audi, Volkswagen, SEAT, CUPRA e Audi Prima Scelta :plus</span></div>
-    <div><b>14</b><span>indirizzi tra showroom, service, usato e ricambi</span></div>
-    <div><b>4</b><span>comuni: Monza, Milano, Desio, Concorezzo</span></div>
-    <div><b>1</b><span>centro distribuzione ricambi a Concorezzo</span></div>
+<section class="sec" id="numeri">
+ <div class="wrap">
+  <div class="stats">
+   <div class="stat rv"><b>5</b><span>marchi: Audi, Volkswagen, SEAT, CUPRA e Audi Prima Scelta :plus</span></div>
+   <div class="stat rv"><b>14</b><span>indirizzi tra showroom, service, usato e ricambi</span></div>
+   <div class="stat rv"><b>4</b><span>comuni: Monza, Milano, Desio, Concorezzo</span></div>
+   <div class="stat rv"><b>1</b><span>centro distribuzione ricambi a Concorezzo</span></div>
   </div>
+ </div>
 </section>
 
 <section class="sec" id="sedi" style="padding-top:0">
-  <h2 class="s rv">Ogni marchio, la sua sede.</h2>
-  <div class="flt" id="flt" role="group" aria-label="Filtra"><button class="on" data-f="all">Tutte</button><button data-f="Audi">Audi</button><button data-f="Volkswagen">Volkswagen</button><button data-f="SEAT">SEAT</button><button data-f="CUPRA">CUPRA</button><button data-f="Prima Scelta">Audi Prima Scelta :plus</button><button data-f="Usato">Usato e ricambi</button></div>
-  <div class="tbl" id="tbl"></div>
+ <div class="wrap">
+  <div class="head"><div><h2 class="rv">Ogni marchio, la sua sede.</h2><p class="lead rv">Scegli il marchio: restano solo gli indirizzi che ti servono, con telefono e indicazioni.</p></div></div>
+  <div class="ftop rv"><div class="dd" id="ddF" data-label="Marchio"></div><span id="fc"></span></div>
+  <div class="sl" id="sl"></div>
+ </div>
 </section>
 
-<section class="sec" id="foto" style="padding-top:0">
-  <h2 class="s rv">I nostri showroom.</h2>
-  <div class="gal rv">
-    <figure><img src="img/i04.jpg" alt="Showroom Audi Lombarda Motori" loading="lazy"><figcaption>Audi</figcaption></figure>
-    <figure><img src="img/i12.jpg" alt="Showroom Audi con auto esposte" loading="lazy"><figcaption>Audi</figcaption></figure>
-    <figure><img src="img/i07.jpg" alt="Showroom Volkswagen" loading="lazy"><figcaption>Volkswagen</figcaption></figure>
-    <figure><img src="img/i08.jpg" alt="Sede Volkswagen Lombarda Motori" loading="lazy"><figcaption>Volkswagen</figcaption></figure>
-    <figure><img src="img/i10.jpg" alt="Showroom CUPRA" loading="lazy"><figcaption>CUPRA</figcaption></figure>
-    <figure><img src="img/i11.jpg" alt="Showroom SEAT Lombarda Motori" loading="lazy"><figcaption>SEAT</figcaption></figure>
-    <figure><img src="img/i14.jpg" alt="Audi Prima Scelta plus" loading="lazy"><figcaption>Audi Prima Scelta :plus</figcaption></figure>
-    <figure><img src="img/i15.jpg" alt="Piazzale dell'usato certificato" loading="lazy"><figcaption>Usato certificato</figcaption></figure>
-    <figure><img src="img/i16.jpg" alt="Centro distribuzione ricambi" loading="lazy"><figcaption>Centro distribuzione ricambi</figcaption></figure>
+<section class="sec" id="showroom" style="padding-top:0">
+ <div class="wrap">
+  <div class="head"><div><h2 class="rv">I nostri showroom.</h2></div></div>
+  <div class="shw">
+   <figure class="sh s1 rv"><img src="img/audi4.webp" alt="Showroom Audi Lombarda Motori" loading="lazy"><figcaption>AUDI</figcaption></figure>
+   <figure class="sh s2 rv"><img src="img/audi1.webp" alt="Sede Audi" loading="lazy"><figcaption>AUDI</figcaption></figure>
+   <figure class="sh s3 rv"><img src="img/vw2.webp" alt="Sede Volkswagen" loading="lazy"><figcaption>VOLKSWAGEN</figcaption></figure>
+   <figure class="sh s4 rv"><img src="img/cupra.webp" alt="Showroom CUPRA" loading="lazy"><figcaption>CUPRA</figcaption></figure>
+   <figure class="sh s5 rv"><img src="img/seat.webp" alt="Showroom SEAT" loading="lazy"><figcaption>SEAT</figcaption></figure>
+   <figure class="sh s6 rv"><img src="img/plus2.webp" alt="Audi Prima Scelta plus" loading="lazy"><figcaption>AUDI PRIMA SCELTA :PLUS</figcaption></figure>
+   <figure class="sh s7 rv"><img src="img/usato.webp" alt="Piazzale dell'usato certificato" loading="lazy"><figcaption>USATO CERTIFICATO</figcaption></figure>
   </div>
+ </div>
 </section>
 
-<section class="sec" id="flotte" style="padding-top:0">
-  <div class="fleet">
-    <div><h2 class="s rv">Flotte aziendali.</h2><p class="sub rv">Un unico interlocutore per le auto della tua azienda, su cinque marchi del gruppo Volkswagen, con service e ricambi in casa.</p></div>
-    <ul class="rv"><li>Auto nuove e km 0<span>tutti i marchi</span></li><li>Usato certificato<span>Via Buonarroti 128, Monza</span></li><li>Ricambi<span>Via I Maggio 94, Concorezzo</span></li><li>Service<span>nelle sedi Audi, Volkswagen, SEAT e CUPRA</span></li></ul>
-  </div>
+<section class="sec fl" id="flotte">
+ <div class="wrap flg">
+  <div><h2 class="rv">Flotte aziendali.</h2><p class="lead rv" style="margin:16px 0 26px">Un unico interlocutore per le auto della tua azienda, su cinque marchi del gruppo Volkswagen, con service e ricambi in casa.</p>
+   <ul class="rv"><li>Auto nuove e km 0<span>tutti i marchi</span></li><li>Usato certificato<span>Via Buonarroti 128, Monza</span></li><li>Ricambi<span>Via I Maggio 94, Concorezzo</span></li><li>Service<span>nelle sedi Audi, Volkswagen, SEAT e CUPRA</span></li></ul>
+   <a class="cta" href="#scrivi" style="margin-top:24px">Chiedi un'offerta flotte</a></div>
+  <figure class="rv"><img src="img/ricambi.webp" alt="Centro distribuzione ricambi di Concorezzo" loading="lazy"></figure>
+ </div>
 </section>
 
-<section class="wa" id="whatsapp">
-  <div class="sec">
-    <div><h2 class="s">Scrivici, rispondiamo dal box.</h2><p class="sub">Scegli marchio e richiesta: il messaggio arriva al WhatsApp Business di Lombarda Motori.</p></div>
-    <div class="box">
-      <div class="l">Marchio</div><div class="chips" id="cB"><button class="on">Audi</button><button>Volkswagen</button><button>SEAT</button><button>CUPRA</button><button>Audi Prima Scelta :plus</button></div>
-      <div class="l">Mi serve</div><div class="chips" id="cW"><button class="on">un preventivo</button><button>un test drive</button><button>il service</button><button>un'offerta flotte</button></div>
-      <div class="bub" id="bub"></div>
-      <a class="btn k" id="go" href="#" target="_blank" rel="noopener">Apri WhatsApp</a>
-    </div>
+<section class="sec" id="scrivi">
+ <div class="wrap cgrid">
+  <div><h2 class="rv">Scrivici, rispondiamo dal box.</h2><p class="lead rv" style="margin-top:16px">Scegli marchio e richiesta: il messaggio arriva al WhatsApp Business di Lombarda Motori.</p></div>
+  <div class="form rv">
+   <div class="g2"><div class="dd" id="ddB" data-label="Marchio"></div><div class="dd" id="ddM" data-label="Mi serve"></div></div>
+   <div class="phone"><div class="top"><i>LM</i><span>Lombarda Motori</span></div><div class="bubble" id="bubble"></div></div>
+   <p class="route">Il messaggio arriva al WhatsApp Business di Lombarda Motori.</p>
+   <a class="cta dk" id="send" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Z"/></svg>Apri WhatsApp</a>
   </div>
+ </div>
 </section>
 </main>
-<footer><div class="in"><div><b>Lombarda Motori S.p.A.</b><br>P.IVA 00574580130</div><div><b>Questa è una demo</b><br>Restyling dimostrativo non ufficiale, realizzato da CarlHost. Non indicizzato.</div></div></footer>
+<footer><div class="wrap fg"><div><b>Lombarda Motori S.p.A.</b>P.IVA 00574580130</div><div><b>Marchi</b>Audi, Volkswagen, SEAT, CUPRA, Audi Prima Scelta :plus</div><div><b>Questa è una demo</b>Restyling dimostrativo non ufficiale realizzato da CarlHost. Marchi e immagini appartengono ai rispettivi titolari. Pagina non indicizzata.</div></div></footer>
 
 <script>
-const SEDI=[["Audi Milano","Audi","Via Sumatra 12, Milano","02 99990500"],["Audi Monza","Audi","Via Ercolano 2, angolo Viale Stucchi, Monza","039 206991"],["Audi Desio","Audi","Via Nuova Valassina 129, Desio","0362 391820"],["Volkswagen Monza","Volkswagen","Via Tiepolo, angolo Viale Sicilia, Monza","039 2815711"],["Volkswagen Desio","Volkswagen","Via Nuova Valassina 131, Desio","0362 391811"],["CUPRA Milano","CUPRA","Via Rizzo 8, Milano","02 45551270"],["CUPRA Monza","CUPRA","Viale Sicilia 48, Monza","039 284501"],["SEAT Milano","SEAT","Via Rizzo 8, Milano","02 45551270"],["SEAT Monza","SEAT","Viale Sicilia 48, Monza","039 284501"],["Audi Prima Scelta :plus Desio","Prima Scelta","Via Nuova Valassina 129, Desio","0362 391820"],["Audi Prima Scelta :plus Milano","Prima Scelta","Via Sumatra 12, Milano","02 99990500"],["Audi Prima Scelta :plus Monza","Prima Scelta","SP 13 Monza-Melzo 88, Concorezzo","039 6049830"],["Usato Certificato","Usato","Via Buonarroti 128, Monza","039 9998110"],["Centro Distribuzione Ricambi","Usato","Via I Maggio 94, Concorezzo","039 611191"]];
-const tbl=document.getElementById("tbl");
-tbl.innerHTML=SEDI.map(s=>`<div class="row" data-f="${s[1]}"><b>${s[0]}</b><span class="c">${s[2]}</span><a class="t" href="tel:+39${s[3].replace(/\s/g,"")}">${s[3]}</a><a class="go" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent("Lombarda Motori "+s[2])}">Mappa</a></div>`).join("");
-document.getElementById("flt").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;document.querySelectorAll("#flt button").forEach(x=>x.classList.toggle("on",x===b));const f=b.dataset.f;tbl.querySelectorAll(".row").forEach(r=>r.classList.toggle("hide",f!=="all"&&r.dataset.f!==f));});
-let br="Audi",need="un preventivo";
-function upd(){const t=`Salve, vorrei ${need} per ${br}.`;document.getElementById("bub").textContent=t;document.getElementById("go").href="https://wa.me/390399396404?text="+encodeURIComponent(t);}
-[["cB",v=>br=v],["cW",v=>need=v]].forEach(([id,s])=>document.getElementById(id).addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;b.parentNode.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));s(b.textContent);upd();}));upd();
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}}),{threshold:.12});
-document.querySelectorAll(".rv").forEach(el=>io.observe(el));
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const SEDI=[["Audi Milano","Audi","Via Sumatra 12, Milano","02 99990500"],["Audi Monza","Audi","Via Ercolano 2, angolo Viale Stucchi, Monza","039 206991"],["Audi Desio","Audi","Via Nuova Valassina 129, Desio","0362 391820"],["Volkswagen Monza","Volkswagen","Via Tiepolo, angolo Viale Sicilia, Monza","039 2815711"],["Volkswagen Desio","Volkswagen","Via Nuova Valassina 131, Desio","0362 391811"],["CUPRA Milano","CUPRA","Via Rizzo 8, Milano","02 45551270"],["CUPRA Monza","CUPRA","Viale Sicilia 48, Monza","039 284501"],["SEAT Milano","SEAT","Via Rizzo 8, Milano","02 45551270"],["SEAT Monza","SEAT","Viale Sicilia 48, Monza","039 284501"],["Audi Prima Scelta :plus Desio","Audi Prima Scelta :plus","Via Nuova Valassina 129, Desio","0362 391820"],["Audi Prima Scelta :plus Milano","Audi Prima Scelta :plus","Via Sumatra 12, Milano","02 99990500"],["Audi Prima Scelta :plus Monza","Audi Prima Scelta :plus","SP 13 Monza-Melzo 88, Concorezzo","039 6049830"],["Usato Certificato","Usato e ricambi","Via Buonarroti 128, Monza","039 9998110"],["Centro Distribuzione Ricambi","Usato e ricambi","Via I Maggio 94, Concorezzo","039 611191"]];
+const BC={"Audi":"#F50537","Volkswagen":"#2F7BFF","CUPRA":"#C98551","SEAT":"#FF6A2B","Audi Prima Scelta :plus":"#9aa3ae","Usato e ricambi":"#07090C"};
+const chk='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>',chev='<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 4l4 4 4-4"/></svg>';
+function DD(el,opts,val,onch,sub){const id=el.id+"L";
+ el.innerHTML=`<button type="button" class="ddb" aria-haspopup="listbox" aria-expanded="false" aria-controls="${id}"><small>${el.dataset.label}</small><b></b>${chev}</button><ul class="ddl" role="listbox" id="${id}">${opts.map((o,i)=>`<li role="option" aria-selected="false"><span>${o}</span>${sub&&sub[i]?`<em>${sub[i]}</em>`:""}${chk}</li>`).join("")}</ul>`;
+ const b=el.querySelector(".ddb"),li=[...el.querySelectorAll("li")];let cur=Math.max(0,opts.indexOf(val)),act=cur;
+ const set=(i,f)=>{cur=i;li.forEach((x,k)=>x.setAttribute("aria-selected",k===i));b.querySelector("b").textContent=opts[i];if(f)onch(opts[i],i)};
+ const hi=i=>{act=(i+li.length)%li.length;li.forEach((x,k)=>x.classList.toggle("act",k===act));li[act].scrollIntoView({block:"nearest"})};
+ const open=o=>{$$(".dd.open").forEach(d=>{if(d!==el){d.classList.remove("open");d.querySelector(".ddb").setAttribute("aria-expanded","false")}});el.classList.toggle("open",o);b.setAttribute("aria-expanded",o);if(o)hi(cur)};
+ b.onclick=()=>open(!el.classList.contains("open"));
+ b.onkeydown=e=>{const o=el.classList.contains("open");if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();if(!o)open(true);else hi(act+(e.key==="ArrowDown"?1:-1))}else if((e.key==="Enter"||e.key===" ")&&o){e.preventDefault();set(act,true);open(false)}else if(e.key==="Escape")open(false)};
+ li.forEach((x,k)=>{x.onclick=()=>{set(k,true);open(false);b.focus()};x.onmousemove=()=>hi(k)});set(cur,false);return{set:v=>{const i=opts.indexOf(v);if(i>=0)set(i,false)}}}
+document.addEventListener("click",e=>{if(!e.target.closest(".dd"))$$(".dd.open").forEach(d=>{d.classList.remove("open");d.querySelector(".ddb").setAttribute("aria-expanded","false")})});
+const nav=$("#nav"),db=$(".demo");
+function onS(){const y=scrollY;nav.style.top=Math.max(0,db.offsetHeight-y)+"px";nav.classList.toggle("solid",y>40)}
+addEventListener("scroll",onS,{passive:true});onS();
+$("#burger").onclick=()=>{const o=nav.classList.toggle("open");$("#burger").setAttribute("aria-expanded",o)};
+$$("#menu a").forEach(a=>a.onclick=()=>nav.classList.remove("open"));
+
+window.__trail="#F50537";
+$("#brs").onclick=e=>{const b=e.target.closest("button");if(!b)return;$$("#brs button").forEach(x=>x.setAttribute("aria-pressed",x===b));window.__trail=b.dataset.c;document.documentElement.style.setProperty("--c",b.dataset.c);window.__trailChanged=true};
+window.__hud=(u,lap)=>{const t=u*81.2;$("#tm").textContent=`${Math.floor(t/60)}:${(t%60).toFixed(1).padStart(4,"0")}`;$("#lapn").textContent="GIRO "+lap;[[0,.36],[.36,.7],[.7,1]].forEach(([a,b],i)=>{$("#s"+(i+1)).style.width=(Math.max(0,Math.min(1,(u-a)/(b-a)))*100)+"%"})};
+
+$("#sl").innerHTML=SEDI.map(s=>`<article class="si rv" data-b="${s[1]}" style="--bc:${BC[s[1]]}"><small>${s[1].toUpperCase()}</small><h3>${s[0]}</h3><p>${s[2]}</p><div class="ln"><a href="tel:+39${s[3].replace(/\s/g,"")}">${s[3]}</a><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent("Lombarda Motori "+s[2])}" target="_blank" rel="noopener">Indicazioni</a></div></article>`).join("");
+const FB=["Tutti i marchi","Audi","Volkswagen","SEAT","CUPRA","Audi Prima Scelta :plus","Usato e ricambi"];
+function fl(v){let n=0;$$("#sl .si").forEach(c=>{const on=v==="Tutti i marchi"||c.dataset.b===v;c.classList.toggle("hid",!on);if(on)n++});$("#fc").textContent=n+(n===1?" indirizzo":" indirizzi")}
+DD($("#ddF"),FB,FB[0],v=>fl(v),FB.map(b=>b==="Tutti i marchi"?"14":String(SEDI.filter(s=>s[1]===b).length)));fl(FB[0]);
+
+const BR=["Audi","Volkswagen","SEAT","CUPRA","Audi Prima Scelta :plus"],MO=["Un preventivo","Un test drive","Il service","Un'offerta flotte"];let br=0,mo=0;
+function up(){const b=BR[br];const t=[`Buongiorno, vorrei un preventivo per una ${b}.`,`Buongiorno, vorrei prenotare un test drive ${b}.`,`Buongiorno, vorrei prenotare il service per la mia ${b}.`,`Buongiorno, vorrei un'offerta flotte per la mia azienda, marchio ${b}.`][mo];$("#bubble").textContent=t;$("#send").href="https://wa.me/390399396404?text="+encodeURIComponent(t)}
+DD($("#ddB"),BR,BR[0],(v,i)=>{br=i;up()});DD($("#ddM"),MO,MO[0],(v,i)=>{mo=i;up()});up();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{rootMargin:"0px 0px -8% 0px"});
+$$(".rv").forEach(e=>io.observe(e));
 </script>
+
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
 <script type="module">
 import * as THREE from "three";
-const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
-const canvas=document.getElementById("gl"),tags=document.getElementById("tags"),lapEl=document.getElementById("lap");
-let r;try{r=new THREE.WebGLRenderer({canvas,antialias:true});}catch(e){}
-if(r){
-const mobile=innerWidth<760;
-r.setPixelRatio(Math.min(devicePixelRatio,1.75));r.setClearColor(0xE4E7EA,1);
-const scene=new THREE.Scene();scene.fog=new THREE.Fog(0xE4E7EA,18,48);
-const cam=new THREE.PerspectiveCamera(36,1,.1,200);
-// stylised circuit (x east, z south), units ~ 100 m
-const P=[[0,0],[0,-6],[0,-11],[-.4,-11.6],[0,-12.3],[-1.2,-14.3],[-3.8,-15.8],[-6.4,-16],[-7.4,-15.8],[-8,-15.3],[-8.5,-15.9],[-10.5,-16.1],[-11.5,-15.4],[-12,-14.4],[-11.8,-13.4],[-11.5,-10],[-11,-6],[-10.6,-4.4],[-11.2,-3.7],[-10.5,-3],[-9.5,-1],[-8.5,3],[-7.5,5],[-5.5,6],[-3,5.5],[-1,3.6],[0,1.6]];
-const C=new THREE.CatmullRomCurve3(P.map(([x,z])=>new THREE.Vector3(x+5.8,0,z+5)),true,"catmullrom",.5);
-// ground
-const g=new THREE.Mesh(new THREE.PlaneGeometry(160,160),new THREE.MeshBasicMaterial({color:0xD3D8D3}));g.rotation.x=-Math.PI/2;g.position.y=-.02;scene.add(g);
-// track ribbon
-const N=900,W=.42;const pos=[],uv=[],idx=[];const up=new THREE.Vector3(0,1,0);
-for(let i=0;i<=N;i++){const t=i/N,p=C.getPointAt(t%1),tg=C.getTangentAt(t%1),n=new THREE.Vector3().crossVectors(up,tg).normalize();
- const a=p.clone().addScaledVector(n,W),b=p.clone().addScaledVector(n,-W);pos.push(a.x,.001,a.z,b.x,.001,b.z);uv.push(t,0,t,1);
- if(i<N){const k=i*2;idx.push(k,k+1,k+2,k+1,k+3,k+2);}}
-const tg=new THREE.BufferGeometry();tg.setAttribute("position",new THREE.Float32BufferAttribute(pos,3));tg.setAttribute("uv",new THREE.Float32BufferAttribute(uv,2));tg.setIndex(idx);
-const trackM=new THREE.ShaderMaterial({uniforms:{uT:{value:0},fogColor:{value:new THREE.Color(0xE4E7EA)}},side:THREE.DoubleSide,
- vertexShader:`varying vec2 vU;varying float vD;void main(){vU=uv;vec4 mv=modelViewMatrix*vec4(position,1.);vD=-mv.z;gl_Position=projectionMatrix*mv;}`,
- fragmentShader:`uniform float uT;uniform vec3 fogColor;varying vec2 vU;varying float vD;
- void main(){vec3 c=vec3(.17,.18,.2);float e=smoothstep(.06,.04,vU.y)+smoothstep(.94,.96,vU.y);c=mix(c,vec3(.93),e);
-  float kerb=step(.5,fract(vU.x*900.))*(smoothstep(.02,0.,vU.y)+smoothstep(.98,1.,vU.y));c=mix(c,vec3(.72,.2,.17),kerb*.8);
-  float fog=smoothstep(18.,48.,vD);gl_FragColor=vec4(mix(c,fogColor,fog),1.);}`});
-scene.add(new THREE.Mesh(tg,trackM));
-// park trees (instanced cones) avoiding the track
-const NT=mobile?900:1800;const tree=new THREE.InstancedMesh(new THREE.ConeGeometry(.17,.6,6),new THREE.MeshLambertMaterial({color:0x2c4236}),NT);
-const samples=[];for(let i=0;i<300;i++)samples.push(C.getPointAt(i/300));
-const m4=new THREE.Matrix4(),q=new THREE.Quaternion(),s3=new THREE.Vector3();let placed=0,guard=0;
-while(placed<NT&&guard<NT*20){guard++;const x=Math.random()*40-20,z=Math.random()*40-24;let d=1e9;for(const p of samples){const dd=(p.x-x)**2+(p.z-z)**2;if(dd<d)d=dd;}
- if(d<.9)continue;const sc=.6+Math.random()*.7;s3.set(sc,sc*(.8+Math.random()*.6),sc);m4.compose(new THREE.Vector3(x,.3*s3.y,z),q,s3);tree.setMatrixAt(placed++,m4);}
-tree.count=placed;scene.add(tree);
-scene.add(new THREE.HemisphereLight(0xf2f4f6,0x6d7a70,1.6));const sun=new THREE.DirectionalLight(0xffffff,.8);sun.position.set(-5,10,4);scene.add(sun);
-// light trails (three cars, different pace)
-const trails=[];const TL=60;
-[[0xB8743A,.050,0],[0x121417,.046,.33],[0x2f6fa8,.043,.66]].forEach(([col,sp,off])=>{
- const geo=new THREE.BufferGeometry();const arr=new Float32Array(TL*3),al=new Float32Array(TL);for(let i=0;i<TL;i++)al[i]=1-i/TL;
- geo.setAttribute("position",new THREE.BufferAttribute(arr,3));geo.setAttribute("a",new THREE.BufferAttribute(al,1));
- const m=new THREE.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{c:{value:new THREE.Color(col)},px:{value:r.getPixelRatio()}},
-  vertexShader:`attribute float a;varying float vA;uniform float px;void main(){vA=a;vec4 mv=modelViewMatrix*vec4(position,1.);gl_Position=projectionMatrix*mv;gl_PointSize=px*(22.+a*34.)*(10./-mv.z);}`,
-  fragmentShader:`uniform vec3 c;varying float vA;void main(){float d=length(gl_PointCoord-.5);float k=smoothstep(.5,0.,d);gl_FragColor=vec4(c,k*vA);}`});
- scene.add(new THREE.Points(geo,m));trails.push({geo,arr,sp,t:off});});
-// corner names
-const NAMES=[["Rettifilo",.27],["Curva Grande",.36],["Roggia",.44],["Lesmo",.52],["Ascari",.7],["Parabolica",.86]];
-const lbl=NAMES.map(([n,t])=>{const el=document.createElement("div");el.className="tg";el.textContent=n;tags.appendChild(el);return{el,p:C.getPointAt(t).add(new THREE.Vector3(0,.9,0))};});
-function resize(){const w=canvas.clientWidth,h=canvas.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.fov=w<760?52:36;cam.updateProjectionMatrix();}
-addEventListener("resize",resize);resize();
-let mx=0,my=0;addEventListener("pointermove",e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;},{passive:true});
-const clock=new THREE.Clock();const v=new THREE.Vector3();let lapStart=0,prevT=0;
-function frame(){const t=reduce?0:clock.getElapsedTime();
- const a=t*.035+.6;const R=mobile?30:24;cam.position.set(Math.sin(a)*R*.5+mx*2+3,19+my*-2,Math.cos(a)*R*.5+11);cam.lookAt(-1.5,0,-1);
- trails.forEach((tr,k)=>{const tt=(tr.t+t*tr.sp)%1;for(let i=0;i<TL;i++){const p=C.getPointAt(((tt-i*.0016)%1+1)%1);tr.arr[i*3]=p.x;tr.arr[i*3+1]=.08;tr.arr[i*3+2]=p.z;}tr.geo.attributes.position.needsUpdate=true;
-  if(k===0){if(tt<prevT)lapStart=t;prevT=tt;}});
- const lt=t-lapStart;lapEl.textContent=Math.floor(lt/60)+":"+String(Math.floor(lt%60)).padStart(2,"0")+"."+Math.floor((lt*10)%10);
- lbl.forEach(o=>{v.copy(o.p).project(cam);o.el.style.left=((v.x*.5+.5)*canvas.clientWidth)+"px";o.el.style.top=((-v.y*.5+.5)*canvas.clientHeight)+"px";o.el.style.opacity=(v.z<1&&Math.abs(v.x)<1&&Math.abs(v.y)<1)?1:0;});
- r.render(scene,cam);requestAnimationFrame(frame);}
-frame();
+const cv=document.getElementById("gl"),hero=document.getElementById("hero"),clabs=document.getElementById("clabs");
+let R;try{R=new THREE.WebGLRenderer({canvas:cv,antialias:true,powerPreference:"high-performance"})}catch(e){}
+if(R){
+const mob=()=>innerWidth<820;
+R.setPixelRatio(Math.min(devicePixelRatio,mob()?1.5:1.6));R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.1;
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x05070a);scene.fog=new THREE.FogExp2(0x070a10,.0042);
+const cam=new THREE.PerspectiveCamera(34,1,1,3000);
+let sd=33;const rnd=()=>(sd=sd*16807%2147483647)/2147483647;
+/* Monza circuit centreline (relative units) */
+const P0=[[0,0],[0,-6],[0,-11],[-.4,-11.6],[0,-12.3],[-1.2,-14.3],[-3.8,-15.8],[-6.4,-16],[-7.4,-15.8],[-8,-15.3],[-8.5,-15.9],[-10.5,-16.1],[-11.5,-15.4],[-12,-14.4],[-11.8,-13.4],[-11.5,-10],[-11,-6],[-10.6,-4.4],[-11.2,-3.7],[-10.5,-3],[-9.5,-1],[-8.5,3],[-7.5,5],[-5.5,6],[-3,5.5],[-1,3.6],[0,1.6]];
+const SC=11,CX=6*SC,CZ=5*SC;
+const curve=new THREE.CatmullRomCurve3(P0.map(([x,z])=>new THREE.Vector3(x*SC+CX,0,z*SC+CZ)),true,"centripetal");
+const N=1600,TW=1.9;const pts=[],rgt=[];
+for(let i=0;i<=N;i++){const u=i/N%1,p=curve.getPointAt(u),t=curve.getTangentAt(u);pts.push(p);rgt.push(new THREE.Vector3().crossVectors(t,new THREE.Vector3(0,1,0)).normalize())}
+/* asphalt ribbon */
+const tc=document.createElement("canvas");tc.width=128;tc.height=512;{const x=tc.getContext("2d");x.fillStyle="#1d2025";x.fillRect(0,0,128,512);for(let i=0;i<4000;i++){const v=30+rnd()*30;x.fillStyle=`rgba(${v},${v},${v+4},.5)`;x.fillRect(rnd()*128,rnd()*512,1,1)}x.fillStyle="#d9dde2";x.fillRect(5,0,4,512);x.fillRect(119,0,4,512)}
+const tt=new THREE.CanvasTexture(tc);tt.wrapS=tt.wrapT=THREE.RepeatWrapping;tt.colorSpace=THREE.SRGBColorSpace;tt.anisotropy=8;
+function ribbon(off0,off1,tex,y,mat){const pp=[],uv=[],ix=[];let acc=0;for(let i=0;i<=N;i++){const p=pts[i],r=rgt[i];if(i)acc+=p.distanceTo(pts[i-1]);pp.push(p.x+r.x*off0,y,p.z+r.z*off0,p.x+r.x*off1,y,p.z+r.z*off1);uv.push(0,acc/tex,1,acc/tex)}
+ for(let i=0;i<N;i++){const a=i*2;ix.push(a,a+1,a+2,a+1,a+3,a+2)}const g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.Float32BufferAttribute(pp,3));g.setAttribute("uv",new THREE.Float32BufferAttribute(uv,2));g.setIndex(ix);g.computeVertexNormals();return new THREE.Mesh(g,mat)}
+scene.add(ribbon(-TW,TW,10,.03,new THREE.MeshStandardMaterial({map:tt,roughness:.6,metalness:.1})));
+/* curbs: red/white stripes on both sides where the track bends */
+const kc=document.createElement("canvas");kc.width=16;kc.height=64;{const x=kc.getContext("2d");x.fillStyle="#d8dde3";x.fillRect(0,0,16,64);x.fillStyle="#c5202b";x.fillRect(0,0,16,32)}
+const kt=new THREE.CanvasTexture(kc);kt.wrapS=kt.wrapT=THREE.RepeatWrapping;kt.colorSpace=THREE.SRGBColorSpace;
+const curvy=[];for(let i=0;i<N;i++){const a=rgt[i],b=rgt[(i+8)%N];curvy.push(1-a.dot(b))}
+function curbs(side){const pp=[],uv=[],ix=[];let acc=0,vi=0;for(let i=0;i<N;i++){const on=curvy[i]>.0009;const p=pts[i],r=rgt[i];if(i)acc+=p.distanceTo(pts[i-1]);if(!on)continue;const o0=side*TW,o1=side*(TW+.45);
+  pp.push(p.x+r.x*o0,.05,p.z+r.z*o0,p.x+r.x*o1,.05,p.z+r.z*o1);uv.push(0,acc/1.4,1,acc/1.4);
+  if(i+1<N&&curvy[i+1]>.0009){ix.push(vi,vi+1,vi+2,vi+1,vi+3,vi+2)}vi+=2}
+ const g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.Float32BufferAttribute(pp,3));g.setAttribute("uv",new THREE.Float32BufferAttribute(uv,2));g.setIndex(ix);g.computeVertexNormals();return new THREE.Mesh(g,new THREE.MeshStandardMaterial({map:kt,roughness:.5}))}
+scene.add(curbs(1),curbs(-1));
+/* park ground */
+const gc=document.createElement("canvas");gc.width=gc.height=1024;{const x=gc.getContext("2d");x.fillStyle="#0e1a12";x.fillRect(0,0,1024,1024);for(let i=0;i<26000;i++){const g=18+rnd()*26;x.fillStyle=`rgba(${g*.6|0},${g|0},${g*.62|0},.55)`;const s=2+rnd()*6;x.fillRect(rnd()*1024,rnd()*1024,s,s)}}
+const gt=new THREE.CanvasTexture(gc);gt.wrapS=gt.wrapT=THREE.RepeatWrapping;gt.repeat.set(8,8);gt.colorSpace=THREE.SRGBColorSpace;
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(1400,1400),new THREE.MeshStandardMaterial({map:gt,roughness:1}));ground.rotation.x=-Math.PI/2;scene.add(ground);
+/* trees of the Parco di Monza */
+const coarse=[];for(let i=0;i<N;i+=8)coarse.push(pts[i]);
+const tg=new THREE.IcosahedronGeometry(1,1);const TN=5200;const trees=new THREE.InstancedMesh(tg,new THREE.MeshStandardMaterial({roughness:.95,flatShading:true}),TN);
+const m4=new THREE.Matrix4(),q=new THREE.Quaternion(),s3=new THREE.Vector3(),p3=new THREE.Vector3(),col=new THREE.Color();let ti=0;
+for(let k=0;k<TN*3&&ti<TN;k++){const x=(rnd()-.5)*420,z=(rnd()-.5)*460;let near=false;for(const c of coarse){const dx=c.x-x,dz=c.z-z;if(dx*dx+dz*dz<36){near=true;break}}if(near)continue;
+ const r=1.1+rnd()*1.9;p3.set(x,r*.8,z);s3.set(r,r*(1+rnd()*.5),r);q.setFromEuler(new THREE.Euler(0,rnd()*6,0));m4.compose(p3,q,s3);trees.setMatrixAt(ti,m4);col.setHSL(.27+rnd()*.06,.35+rnd()*.2,.1+rnd()*.08);trees.setColorAt(ti,col);ti++}
+trees.count=ti;scene.add(trees);
+/* main straight grandstands with lights */
+const gsM=new THREE.MeshStandardMaterial({color:0x2a2f37,roughness:.7});
+for(let k=0;k<6;k++){const i=Math.floor(N*(.01+k*.022)),p=pts[i],r=rgt[i];const g=new THREE.Mesh(new THREE.BoxGeometry(1.2,2.4,9),gsM);g.position.set(p.x+r.x*(TW+4),1.2,p.z+r.z*(TW+4));g.lookAt(p.x+r.x*(TW+10),1.2,p.z+r.z*(TW+10));scene.add(g)}
+/* lights */
+scene.add(new THREE.HemisphereLight(0x3a4d75,0x050608,.7));
+const moon=new THREE.DirectionalLight(0x9db3e8,.55);moon.position.set(-80,120,40);scene.add(moon);
+/* the light trail */
+const tube=new THREE.TubeGeometry(curve,1800,.07,8,true),glow=new THREE.TubeGeometry(curve,1800,.55,8,true);
+const TU={head:{value:0},lap:{value:0},col:{value:new THREE.Color(0xF50537)},k:{value:1}};
+const trailMat=(a,core)=>new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,uniforms:{...TU,a:{value:a},core:{value:core}},
+ vertexShader:`varying float vU;void main(){vU=uv.x;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+ fragmentShader:`uniform float head,lap,a,core;uniform vec3 col;varying float vU;void main(){if(lap<.5&&vU>head)discard;float d=fract(head-vU);float b=.18+.82*exp(-d*7.);vec3 c=mix(col,vec3(1.),core*exp(-d*30.));gl_FragColor=vec4(c*b*a,b*a);}`});
+const t1=new THREE.Mesh(tube,trailMat(1.3,.9)),t2=new THREE.Mesh(glow,trailMat(.22,0));t1.position.y=t2.position.y=.35;scene.add(t1,t2);
+t1.material.uniforms=Object.assign(t1.material.uniforms,TU);t2.material.uniforms=Object.assign(t2.material.uniforms,TU);
+const fc=document.createElement("canvas");fc.width=fc.height=128;{const x=fc.getContext("2d"),g=x.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,"rgba(255,255,255,1)");g.addColorStop(.2,"rgba(255,255,255,.55)");g.addColorStop(1,"rgba(255,255,255,0)");x.fillStyle=g;x.fillRect(0,0,128,128)}
+const flare=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(fc),color:0xff3355,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));flare.scale.setScalar(7);scene.add(flare);
+const pl=new THREE.PointLight(0xff2244,60,26,1.6);scene.add(pl);
+/* corner labels */
+const NAMES=[["RETTIFILO",.27],["CURVA GRANDE",.36],["ROGGIA",.44],["LESMO",.52],["ASCARI",.7],["PARABOLICA",.86]];
+const NL=NAMES.map(([n,u])=>{const el=document.createElement("div");el.className="cl";el.textContent=n;clabs.appendChild(el);return{el,u,p:curve.getPointAt(u)}});
+
+let W=0,H=0;
+function size(){W=cv.clientWidth;H=cv.clientHeight;R.setSize(W,H,false);cam.aspect=W/H;if(mob())cam.clearViewOffset();else cam.setViewOffset(W,H,-W*.14,0,W,H);cam.updateProjectionMatrix()}
+addEventListener("resize",size);new ResizeObserver(size).observe(cv);size();
+let mx=0,my=0;addEventListener("pointermove",e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
+let vis=true;new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(hero);
+const LAP=26;const t0=performance.now();let last=t0,U=0,lap=0;const look=new THREE.Vector3(),tmp=new THREE.Vector3(),cen=new THREE.Vector3(0,0,0);
+function frame(fd){const now=performance.now(),dt=fd??Math.min(.05,(now-last)/1000);last=now;const t=(now-t0)/1000;
+ if(window.__trailChanged){window.__trailChanged=false;TU.col.value.set(window.__trail);flare.material.color.set(window.__trail);pl.color.set(window.__trail);U=0;lap=0}
+ U+=dt/LAP;if(U>=1){U-=1;lap++}
+ TU.head.value=U;TU.lap.value=lap;
+ const hp=curve.getPointAt(U);flare.position.set(hp.x,.6,hp.z);pl.position.set(hp.x,2.2,hp.z);
+ window.__hud&&window.__hud(U,lap+1);
+ const a=t*.035+.8,rad=mob()?250:205,hgt=mob()?190:150;
+ cam.position.set(Math.sin(a)*rad+mx*12,hgt-my*10,Math.cos(a)*rad);
+ look.copy(cen).lerp(tmp.set(hp.x,0,hp.z),.28);cam.lookAt(look);
+ NL.forEach(n=>{let d=U-n.u;if(d<0)d+=1;const on=d<.09&&(lap>0||U>n.u);tmp.copy(n.p).setY(3).project(cam);const x=(tmp.x*.5+.5)*W,y=(-tmp.y*.5+.5)*H;n.el.style.transform=`translate(${x}px,${y}px) translate(-50%,-140%)`;n.el.style.opacity=on&&tmp.z<1?1:0});
+ R.render(scene,cam)}
+function loop(){if(vis)frame();requestAnimationFrame(loop)}
+loop();window.__g={frame};
 }
 </script>
 </body>
